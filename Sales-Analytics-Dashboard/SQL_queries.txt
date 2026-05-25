@@ -1,0 +1,86 @@
+CREATE DATABASE Sales_project;
+
+USE Sales_project;
+
+CREATE TABLE superstore (
+    ship_mode VARCHAR(50),
+    segment VARCHAR(50),
+    country VARCHAR(50),
+    city VARCHAR(50),
+    state VARCHAR(50),
+    postal_code INT,
+    region VARCHAR(50),
+    category VARCHAR(50),
+    sub_category VARCHAR(50),
+    sales DECIMAL(10,2),
+    quantity INT,
+    discount DECIMAL(5,2),
+    profit DECIMAL(10,2)
+);
+
+Select * from superstore limit 10;
+
+select * from superstore;
+
+select count(*) as total_records 
+from superstore;
+
+select Sum(sales) as total_sales 
+from superstore;
+
+select sum(profit) as Total_profit
+from superstore;
+
+select region, sum(sales) as Total_sales 
+from superstore
+group By region 
+order by Total_sales desc;
+
+select category, sum(sales) as Total_sales 
+from superstore
+group by category 
+order by Total_sales desc;
+
+select sub_category, sum(sales) as Total_sales 
+from superstore 
+group by sub_category 
+order by Total_sales Desc 
+limit 10 ; 
+
+select sub_category,sum(sales) as total_sales 
+from superstore
+group by sub_category 
+having total_sales < 0 ; 
+
+select avg(sales ) as Average_sales 
+from superstore;
+
+select segment, sum(sales) as total_sales, sum(profit) as total_profit
+from superstore
+group by segment;
+
+select region,sum(sales) as total_sales ,
+rank() over(order by sum(sales) desc ) as sales_rank 
+from superstore
+group by region;
+
+select segment,sum(sales) as total_sales ,
+case
+    when sum(sales) > 700000 then 'High sales'
+    when sum(sales) > 300000 then 'Medium sales'
+    else 'Low sales'
+end as Sales_Category
+from superstore
+group by segment;
+
+select region,sum(sales) as total_sales 
+from superstore
+group by region;
+
+select category, sum(profit) as total_profit 
+from superstore
+group by category;
+
+select segment,Sum(sales) as total_sales 
+from superstore
+group by segment;s
